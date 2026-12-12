@@ -1,0 +1,23 @@
+.signup-form {
+  width: 100%;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  margin-top: 10px;
+  color: white !important;
+  background-color: var(--green);
+
+}
+
+mat-form-field {
+  width: 100%;
+}

@@ -1,0 +1,20 @@
+<div class="store-shell" *ngIf="!UserStorageService.isAdminLoggedIn()">
+  <div class="toolbar">
+    <app-toolbar></app-toolbar>
+    <app-sec-tootbar></app-sec-tootbar>
+  </div>
+  <main><router-outlet></router-outlet></main>
+  <div>
+    <app-footer></app-footer>
+  </div>
+</div>
+
+<div class="admin-section" *ngIf="UserStorageService.isAdminLoggedIn()">
+  <div class="sidebar">
+    <app-sidebar></app-sidebar>
+  </div>
+
+  <div class="content-wrapper">
+    <router-outlet></router-outlet>
+  </div>
+</div>

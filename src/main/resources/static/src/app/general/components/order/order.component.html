@@ -1,0 +1,66 @@
+<p *ngIf="loading" role="status">Loading orders...</p><p *ngIf="error" role="alert">Could not load orders. <button (click)="getOrders()">Retry</button></p><div class="orders-container" *ngIf="orders.length > 0">
+
+  <div class="order-card" *ngFor="let order of orders">
+
+    <div class="order-header">
+      <h2>Order #{{ order.orderNumber }}</h2>
+      <span class="order-status" [ngClass]="order.orderStatus.toLowerCase()">
+        {{ order.orderStatus }}
+      </span>
+    </div>
+
+    <div class="order-content">
+
+      <div class="order-meta">
+        <div><strong>Order Date:</strong> {{ order.orderDate | date:'mediumDate' }}</div>
+        <div><strong>Delivery:</strong> {{ order.estDeliveryDate | date:'mediumDate' }}</div>
+        <div><strong>Tracking:</strong> {{ order.trackingNumber }}</div>
+        <div><strong>Total:</strong> {{ order.totalAmount | currency:'EUR' }}</div>
+      </div>
+
+      <div class="order-details">
+
+        <div class="order-section">
+          <h3>Shipping</h3>
+          <div class="info-row"><strong>Name:</strong> {{ order.name }}</div>
+          <div class="info-row"><strong>Address:</strong> {{ order.street }}, {{ order.city }}, {{ order.state }}, {{ order.zip }}, {{ order.country }}</div>
+          <div class="info-row"><strong>Phone:</strong> {{ order.phone }}</div>
+        </div>
+
+      </div>
+
+      <div class="order-section products-section">
+        <h3>Products</h3>
+        <p *ngIf="!order.products.length">Item details were not saved for this older order.</p>
+        <div class="products-list">
+          <div class="product-item" *ngFor="let product of order.products">
+            <div class="product-info">
+              <div class="product-name">{{ product.productName }} {{ product.variationValue }}</div>
+              <div class="product-meta">{{ product.quantity }} × {{ product.price | currency:'EUR' }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="empty-cart" *ngIf="!loading && !error && !hasSearched && orders.length === 0">
+  <svg class="empty-symbol" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 9-5 9 5v10l-9 5-9-5zm0 0 9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg><h2>Your orders live here</h2>
+  <p>You haven't placed any orders yet. Start shopping to see your orders here.</p>
+  <a class="buy" routerLink="/general/products">Browse snacks</a>
+</div>
+
+<div class="no-orders" *ngIf="!UserStorageService.getUserId() && hasSearched && orders.length === 0">
+  <h2>No orders found.</h2>
+  <p>Please check your order number.</p>
+</div>
+
+
+<div *ngIf="!UserStorageService.getUserId()" class="guest-order-lookup">
+  <input type="text" placeholder="Enter your order number" [(ngModel)]="orderNr"/>
+  <button (click)="getOrderByOrderNumber()" [disabled]="!orderNr">View Order</button>
+  
+</div>
+
+

@@ -1,0 +1,39 @@
+<div class="container">
+  <div class="header">
+    <h1>Update Category</h1>
+  </div>
+
+  <form class="editor" [formGroup]="categoryForm" (ngSubmit)="updateCategory()">
+    <div class="product-data">
+      <div class="form-group">
+        <label>Category Name *<input
+          type="text"
+          class="data-input"
+          placeholder="Category Name *"
+          formControlName="categoryName"></label>
+      </div>
+
+      <div class="form-group">
+        <label>Category URL (optional)<input
+          type="text"
+          class="data-input"
+          placeholder="Category URL (optional)"
+          formControlName="categoryUrl"></label>
+      </div>
+
+      <div class="form-group">
+        <label>Parent category<select
+          class="data-input"
+          formControlName="parentCategoryId">
+          <option [ngValue]="null">Select Parent Category (Optional)</option>
+          <option *ngFor="let cat of allCategories" [ngValue]="cat.categoryId">
+            {{cat.categoryName}}
+          </option>
+        </select></label>
+      </div>
+
+      <div class="form-actions"><button
+        class="add-category-btn" type="submit" [disabled]="categoryForm.invalid || !category">Save category</button></div>
+    </div>
+  </form>
+</div>

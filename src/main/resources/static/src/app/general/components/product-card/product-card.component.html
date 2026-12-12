@@ -1,0 +1,10 @@
+<article><a class="photo" [routerLink]="['/general/product-details',product.id]" [attr.aria-label]="product.productName">
+  <img *ngIf="product.mainImage?.image && !product.imageFailed; else label" [alt]="product.productName" [src]="product.mainImage.image" (error)="product.imageFailed=true" loading="lazy">
+  <ng-template #label>{{product.brand}}</ng-template>
+  <span class="ribbon" *ngIf="product.quantity===0 || product.unavailable || product.featured || product.promo">{{product.quantity===0 || product.unavailable ? 'Out of stock' : product.promo ? 'On sale' : 'Featured'}}</span>
+</a><div class="info"><small>{{product.brand}}</small><h3><a [routerLink]="['/general/product-details',product.id]">{{product.productName}}</a></h3>
+<p class="price">{{(product.promo || product.price) | currency:'EUR'}} <del *ngIf="product.promo">{{product.price | currency:'EUR'}}</del></p>
+<div class="purchase"><ng-container *ngIf="!product.hasPacks && product.quantity && !product.unavailable; else options">
+<div class="stepper"><button aria-label="Decrease quantity" [disabled]="quantity<=1" (click)="quantity=quantity-1">&minus;</button><output>{{quantity}}</output><button aria-label="Increase quantity" [disabled]="quantity>=product.quantity" (click)="quantity=quantity+1">+</button></div>
+<button class="buy" (click)="add()" [disabled]="busy">Add to cart</button></ng-container><ng-template #options><a class="buy" [routerLink]="['/general/product-details',product.id]">{{product.quantity && !product.unavailable ? 'Choose pack' : 'View snack'}}</a></ng-template></div>
+<small class="cart-message" role="status">{{message}}</small></div></article>

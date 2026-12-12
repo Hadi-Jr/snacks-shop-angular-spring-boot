@@ -1,0 +1,4 @@
+<header><div class="bar"><a class="brand" routerLink="/general/homepage"><app-wordmark></app-wordmark></a>
+  <form role="search" (submit)="$event.preventDefault(); searchProducts(search.value)"><input #search type="search" aria-label="Search snacks" placeholder="Search snacks or brands"><button type="submit">Search</button></form>
+  <nav aria-label="Account and shopping"><button (click)="handleAuthAction()">{{UserStorageService.getUserId() ? 'Sign out' : 'Sign in'}}</button><a [routerLink]="UserStorageService.getUserId() ? '/customer/favorites' : '/authentication'">Favorites</a><a routerLink="/general/order">Orders</a><a class="cart" routerLink="/general/cart">Cart ({{badge.count | async}})</a></nav>
+</div></header>

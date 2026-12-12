@@ -1,0 +1,7 @@
+<section class="catalog"><h2>{{featuredOnly ? 'Shelf picks' : 'Shop snacks'}}</h2><div *ngIf="!featuredOnly" class="catalog-filters">
+  <label>Search <input type="search" [(ngModel)]="search" (ngModelChange)="filterProducts()" placeholder="Name or brand"></label>
+  <label>Category <select [(ngModel)]="category" (ngModelChange)="filterProducts()"><option value="">All categories</option><option *ngFor="let name of categories" [value]="name">{{name}}</option></select></label></div>
+<p role="alert" *ngIf="loadFailed">Could not load the catalog. <button (click)="getAllProducts()">Retry</button></p><p role="status" *ngIf="isLoading">Loading snacks…</p>
+<p *ngIf="!isLoading && !loadFailed && !visibleProducts.length">No snacks match your filters.</p>
+<div class="snack-grid"><app-product-card *ngFor="let product of visibleProducts" [product]="product"></app-product-card></div>
+<button class="more" *ngIf="hasMore && !featuredOnly" (click)="loadMore()">Show more snacks</button></section>

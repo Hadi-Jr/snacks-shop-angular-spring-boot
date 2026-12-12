@@ -1,0 +1,1 @@
+<section class="catalog"><h1>{{categoryName}}</h1></section><app-category-products *ngIf="selectedCategoryId; else all" [categoryId]="selectedCategoryId"></app-category-products><ng-template #all><app-general-products></app-general-products></ng-template>

@@ -1,0 +1,24 @@
+<h1>Orders</h1><div class="filters"><input aria-label="Search orders" [(ngModel)]="query" placeholder="Order, customer or email"><select aria-label="Order status" [(ngModel)]="status"><option value="">All statuses</option><option *ngFor="let s of ['Pending','Shipped','Delivered','Cancelled']">{{s}}</option></select><input aria-label="Order date" type="date" [(ngModel)]="date"></div>
+<p role="status">{{message}}</p><p *ngIf="loading">Loading orders...</p><p *ngIf="!loading && !filtered.length">No matching orders.</p>
+<div class="record-scroll" tabindex="0" role="region" aria-label="Orders" *ngIf="filtered.length">
+<table class="records" aria-label="Orders">
+  <thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Placed</th><th scope="col">Total</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+  <tbody>
+    <ng-container *ngFor="let o of filtered">
+      <tr>
+        <td><strong>{{o.orderNumber}}</strong></td><td>{{o.name}}<small>{{o.email}}</small></td>
+        <td>{{o.orderDate | date:'mediumDate'}}</td><td>{{o.totalAmount | currency:'EUR'}}</td>
+        <td><span class="status-pill" [ngClass]="o.orderStatus?.toLowerCase()">{{o.orderStatus}}</span></td>
+        <td><button [attr.aria-expanded]="expandedId === o.orderId" (click)="expandedId = expandedId === o.orderId ? null : o.orderId">Order details</button></td>
+      </tr>
+      <tr *ngIf="expandedId === o.orderId" class="record-detail"><td colspan="6">
+        <strong>Delivery details</strong>
+        <p>{{o.street}}, {{o.city}} {{o.zip}}, {{o.country}} {{o.phone}}</p>
+        <strong>Items</strong>
+        <ul><li *ngFor="let line of o.products">{{line.quantity}} × {{line.productName}} {{line.variationValue}} · {{line.price | currency:'EUR'}} each</li></ul>
+        <button [class.delete-btn]="next === 'Cancelled'" *ngFor="let next of (o.orderStatus === 'Pending' ? ['Shipped','Cancelled'] : o.orderStatus === 'Shipped' ? ['Delivered'] : [])" (click)="transition(o,next)">Mark {{next}}</button>
+      </td></tr>
+    </ng-container>
+</tbody>
+</table>
+</div>

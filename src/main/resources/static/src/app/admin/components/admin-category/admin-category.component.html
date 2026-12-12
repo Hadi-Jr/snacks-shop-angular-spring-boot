@@ -1,0 +1,36 @@
+<div class="category-admin-container">
+  <h1>Categories</h1>
+  <div class="upper-btns">
+    <button mat-raised-button (click)="loadCategories()">Refresh</button>
+    <button class="add-btn" mat-raised-button routerLink="/admin/add-category">Add category</button>
+  </div>
+
+  <table class="category-table" *ngIf="allCategories?.length">
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>URL</th>
+      <th>Parent</th>
+      <th>Actions</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr *ngFor="let c of allCategories">
+      <td>{{ c.categoryId }}</td>
+      <td>{{ c.categoryName }}</td>
+      <td>{{ c.categoryUrl }}</td>
+      <td>{{ parentName(c.parentCategoryId) }}</td>
+      <td class="row-actions">
+        <button mat-raised-button [routerLink]="['/admin/update-category', c.categoryId]">
+          Edit
+        </button>
+        <button (click)="deleteCategory(c.categoryId)" class="delete-btn" mat-raised-button>
+          Delete
+        </button>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,50 @@
+<h1>Products</h1>
+<div class="actions-bar">
+  <button mat-raised-button class="add-btn" routerLink="/admin/add-product">
+    Add product
+  </button>
+
+  <div class="filters"><input [(ngModel)]="searchedSku" (ngModelChange)="page=1" placeholder="Search name, SKU or brand" aria-label="Search products"><select aria-label="Stock" [(ngModel)]="stock" (change)="page=1"><option value="">All stock</option><option value="low">Low (1-5)</option><option value="out">Out of stock</option></select><select [(ngModel)]="sort" aria-label="Sort products"><option value="name">Name</option><option value="stock">Stock</option><option value="price">Price</option></select><button *ngIf="brand" (click)="brand='';page=1">Clear {{brand}}</button></div>
+</div>
+
+<div class="container">
+  <div class="product-container" *ngFor="let product of filtered | slice:(page-1)*12:page*12">
+
+    <div class="image">
+      <img [src]="product.mainImage?.image" [alt]="product.productName"/>
+    </div>
+
+    <div class="product-content">
+      <h4>{{ product.productName }}</h4>
+      <p>By {{ product.brand }}</p>
+      <p>SKU {{ product.sku }} &middot; {{product.quantity}} in stock <strong *ngIf="product.quantity<=5">{{product.quantity ? "Low stock":"Sold out"}}</strong></p>
+
+      <div class="product-prices">
+        <span *ngIf="product.price && product.promo" class="old-price">
+          {{ product.price | currency:'EUR' }}
+        </span>
+
+        <span *ngIf="product.promo" class="promo-price">
+          {{ product.promo | currency:'EUR' }}
+        </span>
+
+        <span *ngIf="!product.promo" class="regular-price">
+          {{ product.price | currency:'EUR' }}
+        </span>
+      </div>
+
+      <div class="buttons">
+        <button class="edit-btn" mat-raised-button [routerLink]="['/admin/update-product', product.id]"
+        >Edit</button>
+        <button class="delete-btn" mat-raised-button (click)="deleteProduct(product.id)">
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="isLoading" class="loading-container">
+  <mat-spinner color="accent"></mat-spinner>
+</div>
+<p role="status">{{message}}</p><p *ngIf="!isLoading && !filtered.length">No matching products.</p><nav class="filters" *ngIf="filtered.length>12"><button (click)="page=page-1" [disabled]="page===1">Previous</button>Page {{page}}<button (click)="page=page+1" [disabled]="page*12>=filtered.length">Next</button></nav>

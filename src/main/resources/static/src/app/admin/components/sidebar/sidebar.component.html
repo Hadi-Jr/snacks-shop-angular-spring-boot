@@ -1,0 +1,15 @@
+<aside>
+  <div class="rail-head"><strong>YourSnacks<span>.</span></strong><button class="menu-toggle" aria-controls="admin-links" [attr.aria-expanded]="expanded" (click)="expanded=!expanded">Menu <span aria-hidden="true">&#9776;</span></button></div>
+  <nav aria-label="Administration" id="admin-links" [class.expanded]="expanded" (click)="expanded=false">
+    <p>Workspace</p>
+    <a routerLink="/admin/dashboard" routerLinkActive="active">Overview</a>
+    <a routerLink="/admin/orders" routerLinkActive="active">Orders</a>
+    <a routerLink="/admin/customers" routerLinkActive="active">Customers</a>
+    <p>Catalog</p>
+    <a routerLink="/admin/products" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Products</a>
+    <a routerLink="/admin/categories" routerLinkActive="active">Categories</a>
+    <a routerLink="/admin/brands" routerLinkActive="active">Brands</a>
+    <a routerLink="/admin/products" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" [queryParams]="{stock:'low'}">Inventory</a>
+    <button class="sign-out" (click)="logout()">Sign out &rarr;</button>
+  </nav>
+</aside>

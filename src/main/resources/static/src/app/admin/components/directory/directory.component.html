@@ -1,0 +1,29 @@
+<h1>{{brandsMode?'Brands':'Customers'}}</h1><div class="filters"><input aria-label="Search directory" placeholder="Search" [(ngModel)]="search"><select *ngIf="!brandsMode" aria-label="Account status" [(ngModel)]="state"><option value="">All accounts</option><option value="active">Active</option><option value="inactive">Inactive</option></select></div>
+<p role="status">{{loading?'Loading...':message}}</p>
+<ng-container *ngIf="brandsMode; else users"><form class="filters" (ngSubmit)="save()"><input required maxlength="255" name="name" aria-label="Brand name" placeholder="Brand name" [(ngModel)]="name"><button type="submit" [disabled]="!name.trim()">{{previous?'Save rename':'Create brand'}}</button><button type="button" *ngIf="previous" (click)="previous=null;name=''">Cancel</button></form>
+<div class="work-row" *ngFor="let b of filteredBrands"><strong>{{b}}</strong> <a routerLink="/admin/products" [queryParams]="{brand:b}">Products</a> <button (click)="previous=b;name=b">Rename</button> <button class="delete-btn" (click)="remove(b)">Delete</button></div><p *ngIf="!loading && !filteredBrands.length">No matching brands.</p></ng-container>
+<ng-template #users>
+<div class="record-scroll" tabindex="0" role="region" aria-label="Customer accounts" *ngIf="filteredCustomers.length">
+<table class="records" aria-label="Customer accounts">
+  <thead><tr><th scope="col">Customer</th><th scope="col">Email</th><th scope="col">Status</th><th scope="col">Orders</th><th scope="col">Spent</th><th scope="col">Actions</th></tr></thead>
+  <tbody>
+    <ng-container *ngFor="let c of filteredCustomers">
+      <tr>
+        <td><strong>{{c.fullName || c.username}}</strong><small *ngIf="c.fullName">{{c.username}}</small></td>
+        <td>{{c.email}}</td>
+        <td><span class="status-pill" [class.delivered]="c.enabled">{{c.enabled ? 'Active' : 'Inactive'}}</span></td>
+        <td>{{customerOrders(c.id).length}}</td><td>{{spending(c.id) | currency:'EUR'}}</td>
+        <td><button [attr.aria-expanded]="expandedId === c.id" (click)="expandedId = expandedId === c.id ? null : c.id">Account details</button></td>
+      </tr>
+      <tr *ngIf="expandedId === c.id" class="record-detail"><td colspan="6">
+        <strong>Order history</strong>
+        <p *ngIf="!customerOrders(c.id).length">No orders yet.</p>
+        <p *ngFor="let o of customerOrders(c.id)"><a routerLink="/admin/orders" [queryParams]="{q:o.orderNumber}">{{o.orderNumber}}</a> · {{o.totalAmount | currency:'EUR'}}</p>
+        <button [class.delete-btn]="c.enabled" (click)="toggle(c)">{{c.enabled ? 'Deactivate' : 'Activate'}} account</button>
+      </td></tr>
+    </ng-container>
+</tbody>
+</table>
+</div>
+<p *ngIf="!loading && !filteredCustomers.length">No matching customers.</p>
+</ng-template>

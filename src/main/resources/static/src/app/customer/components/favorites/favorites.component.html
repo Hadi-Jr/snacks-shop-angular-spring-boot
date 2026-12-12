@@ -1,0 +1,39 @@
+<div class="cart-container">
+  <div class="cart-header">
+    <h1>FAVORITES</h1>
+  </div>
+
+  <div *ngIf="favorites.length > 0" class="cart-content">
+    <div class="cart-items">
+      <div *ngFor="let item of favorites" class="cart-item">
+        <div class="item-image">
+          <img [src]="item.mainImage?.image" [alt]="item.productName" [routerLink]="['/general/product-details', item.id]"/>
+        </div>
+
+        <div class="item-details">
+          <div class="item-header">
+            <h3 class="product-name" [routerLink]="['/general/product-details', item.id]">{{item.productName}}</h3>
+          </div>
+
+          <p class="brand">{{item.brand}}</p>
+
+          <div class="pricing">
+            <div class="price-info">
+              <span class="current-price">€{{item.price.toFixed(2)}}</span>
+              <span *ngIf="item.promo > 0" class="original-price">€{{(item.price + item.promo).toFixed(2)}}</span>
+              <span *ngIf="item.promo > 0" class="discount-badge">Save {{item.promo.toFixed(2)}}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="remove-items-btn">
+          <button (click)="removeProductFromFavorites(item.id)">Remove Item</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="favorites.length === 0" class="empty-cart">
+    <h2>No Favorites added yet :(</h2>
+  </div>
+</div>

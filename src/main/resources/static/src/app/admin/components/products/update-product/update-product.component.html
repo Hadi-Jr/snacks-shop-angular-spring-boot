@@ -1,0 +1,55 @@
+<div class="container">
+  <div class="header">
+    <h1>Update Product</h1>
+  </div>
+  <form class="editor" [formGroup]="productForm" (ngSubmit)="updateProduct()">
+    <div class="product-data"><div *ngFor="let img of productDetails?.images"><img width="80" [src]="img.image" alt="Uploaded product photo"><button type="button" (click)="removeImage(img.imageId)">Remove photo</button></div>
+
+      <label class="wide">Product photos<input
+        type="file"
+        multiple
+        (change)="onImagesSelected($event)"
+        accept="image/*"
+        class="data-input"
+      /></label>
+
+      <label>Product Name<input class="data-input" placeholder="Product Name" formControlName="productName"></label>
+      <label>SKU<input class="data-input" placeholder="SKU" formControlName="sku"></label>
+      <label>Price<input class="data-input" placeholder="Price" formControlName="price" type="number"></label>
+      <label>Sale price (optional)<input class="data-input" placeholder="Sale price (optional)" formControlName="promo" type="number"></label>
+      <label>Brand<input class="data-input" placeholder="Brand" list="brand-options" formControlName="brand"></label>
+      <label>Quantity<input type="number" class="data-input" placeholder="Quantity" formControlName="quantity"></label>
+      <label>Short Description<textarea class="data-input" placeholder="Short Description" formControlName="shortDescription"></textarea></label>
+      <label>Description<textarea class="data-input" placeholder="Description" formControlName="longDescription"></textarea></label>
+
+      <label>Availability<select class="data-input" formControlName="status">
+        <option value="AVAILABLE">Available</option>
+        <option value="NOT_AVAILABLE">Not Available</option>
+      </select></label>
+
+      <label>Category<select class="data-input" formControlName="categoryId">
+        <option *ngFor="let category of allCategories" [value]="category.categoryId">
+          {{ category.categoryName }}
+        </option>
+      </select></label>
+
+      <div class="variations-section">
+        <div formArrayName="variations">
+          <div class="variation-container" *ngFor="let variation of variations.controls; let i = index" [formGroupName]="i">
+            <div class="variation-header">
+              <h4>Variation {{ i + 1 }}</h4>
+              <button mat-raised-button type="button" (click)="removeVariation(i)">Remove</button>
+            </div>
+            <label>Option Name<input class="data-input" placeholder="Option Name" formControlName="optionName"></label>
+            <label>Option Value<input class="data-input" placeholder="Option Value" formControlName="optionValue"></label>
+            <label>Variation Code<input class="data-input" placeholder="Variation Code" formControlName="variationCode"></label>
+            <label>Variation Price<input type="number" class="data-input" placeholder="Variation Price" formControlName="variationPrice" step="0.01"></label>
+          </div>
+        </div>
+        <button mat-raised-button type="button" (click)="addVariation()">+ Add Variation</button>
+      </div>
+
+      <div class="form-actions"><label class="feature-check"><input type="checkbox" formControlName="featured"> Feature on homepage</label><button class="add-product-btn" type="submit" [disabled]="productForm.invalid || !productDetails?.productId">Save product</button></div>
+    </div>
+  <datalist id="brand-options"><option *ngFor="let brand of brands" [value]="brand"></option></datalist></form>
+</div>

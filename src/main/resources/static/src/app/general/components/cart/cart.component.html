@@ -1,0 +1,84 @@
+<p *ngIf="loading" role="status">Loading your cart...</p>
+<p *ngIf="loadFailed" role="alert">Could not load your cart. <button (click)="getCart()">Retry</button></p>
+<div class="cart-container" *ngIf="!loading && !loadFailed">
+  <div class="cart-header">
+    <h1>SHOPPING CART</h1>
+    <div class="cart-summary" *ngIf="cartItems.length">
+      <span class="item-count">{{unitCount}} {{unitCount===1 ? "item" : "items"}}</span>
+      <span class="total-amount">Total: €{{cart?.totalAmount?.toFixed(2) || '0.00'}}</span>
+    </div>
+  </div>
+
+  <div *ngIf="cartItems.length > 0" class="cart-content">
+    <div class="cart-items">
+      <div *ngFor="let item of cartItems" class="cart-item">
+        <div class="item-image">
+          <img [src]="item.returnedImage" [alt]="item.productName" [routerLink]="['/general/product-details', item.productId]"/>
+        </div>
+
+        <div class="item-details">
+          <div class="item-header">
+            <h3 class="product-name" [routerLink]="['/general/product-details', item.productId]">{{item.productName}}</h3>
+          </div>
+
+          <p class="selected-variant" *ngIf="item.variationValue"><strong>Option:</strong> {{item.variationValue}}</p>
+          <p class="brand">{{item.brand}}</p>
+
+          <div class="pricing">
+            <div class="price-info">
+              <span class="current-price">€{{item.price.toFixed(2)}}</span>
+              <span *ngIf="item.promo > 0" class="original-price">€{{(item.price + item.promo).toFixed(2)}}</span>
+              <span *ngIf="item.promo > 0" class="discount-badge">Save {{item.promo.toFixed(2)}}</span>
+            </div>
+          </div>
+
+          <div class="quantity-btns">
+            <div class="quantity-selector">
+              <button class="shop-step" aria-label="decrease quantity" (click)="decreaseQuantity(item.cartItemId, cart.cartId)" [disabled]="item.orderVolume <= 1">-</button>
+              <input
+                type="number"
+                [value]="item.orderVolume" readonly
+                min="1"
+                class="quantity-input" aria-label="Quantity">
+              <button class="shop-step" aria-label="increase quantity" [disabled]="atLimit(item)" (click)="increaseQuantity(item.cartItemId)">+</button>
+            </div>
+            <div class="remove-items-btn">
+              <button class="shop-remove" (click)="removeCartItem(item.cartItemId)">Remove item</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="item-total">
+          <div class="item-total-amount">€{{(item.price * item.orderVolume).toFixed(2)}}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="order-summary">
+      <h2>ORDER SUMMARY</h2>
+
+      <div class="summary-row">
+        <span>Subtotal ({{unitCount}})</span>
+        <span>€{{cart?.totalAmount?.toFixed(2) || '0.00'}}</span>
+      </div>
+
+      <div class="summary-row">
+        <span>Shipping</span>
+        <span class="free-shipping">FREE</span>
+      </div>
+
+      <div class="summary-row total">
+        <span><strong>TOTAL AMOUNT</strong></span>
+        <span><strong>€{{(cart?.totalAmount).toFixed(2)}}</strong></span>
+      </div>
+
+      <button class="checkout-btn shop-primary" mat-raised-button routerLink="/general/checkout">Proceed to checkout</button>
+    </div>
+  </div>
+
+  <div *ngIf="cartItems.length === 0" class="empty-cart">
+    <svg class="empty-symbol" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M2 3h3l3 12h11l3-9H6"/></svg><h2>Your cart is empty</h2>
+    <p>Add some products to get started!</p>
+    <button class="continue-shopping-btn shop-primary" mat-raised-button routerLink="/general/products">Continue Shopping</button>
+  </div>
+</div>

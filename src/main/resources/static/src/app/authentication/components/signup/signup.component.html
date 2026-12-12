@@ -1,0 +1,29 @@
+<div class="signup-form">
+  <form [formGroup]="signupForm" class="form">
+    <mat-form-field>
+      <mat-label>Username</mat-label>
+      <input matInput type="text" formControlName="username">
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Password</mat-label>
+      <input matInput type="password" formControlName="password">
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Email</mat-label>
+      <input matInput type="email" formControlName="email">
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Full Name</mat-label>
+      <input matInput type="text" formControlName="fullName">
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Date Of Birth</mat-label>
+      <mat-datepicker #picker></mat-datepicker>
+      <input matInput [matDatepicker]="picker" formControlName="dateOfBirth">
+      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+    </mat-form-field>
+  </form>
+  <button color="primary" mat-raised-button class="submit-btn shop-primary" (click)="signup()">
+    Signup
+  </button>
+</div>

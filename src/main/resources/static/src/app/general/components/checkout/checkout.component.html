@@ -1,0 +1,40 @@
+<div class="cart-container">
+  <p *ngIf="loading" role="status">Loading your cart…</p>
+  <p *ngIf="error" role="alert">{{error}} <button *ngIf="!cart" (click)="loadCart()">Retry</button></p>
+  <section *ngIf="receipt" class="order-summary">
+    <h1>Order confirmed</h1>
+    <p>Order number <strong>{{receipt.orderNumber}}</strong></p>
+    <div class="summary-row" *ngFor="let line of receipt.products">
+      <span>{{line.productName}} {{line.variationValue}} · {{line.quantity}} × {{line.price | currency:'EUR'}}</span>
+      <span>{{line.quantity * line.price | currency:'EUR'}}</span>
+    </div>
+    <p>Total <strong>{{receipt.totalAmount | currency:'EUR'}}</strong></p>
+    <p>This was a simulated purchase. No payment was taken.</p>
+    <a routerLink="/general/order">View orders</a>
+  </section>
+  <p *ngIf="!loading && cart && !cart.cartItems.length && !receipt">Your cart is empty. <a routerLink="/general/products">Browse snacks</a></p>
+  <form *ngIf="cart?.cartItems?.length && !receipt" class="cart-content" [formGroup]="checkoutForm" (ngSubmit)="placeOrder()">
+    <div class="order-summary">
+      <h1>Simulated checkout</h1><p>Enter delivery details for your demo order.</p>
+      <label>Full name<input class="checkout-input" formControlName="name" type="text" maxlength="255"></label>
+      <label>Email<input class="checkout-input" formControlName="email" type="email" maxlength="255"></label>
+      <label>Street address<input class="checkout-input" formControlName="street" type="text" maxlength="255"></label>
+      <label>City<input class="checkout-input" formControlName="city" type="text" maxlength="255"></label>
+      <label>State or region (optional)<input class="checkout-input" formControlName="state" type="text" maxlength="255"></label>
+      <label>Postal code<input class="checkout-input" formControlName="zip" type="text" maxlength="255"></label>
+      <label>Country<input class="checkout-input" formControlName="country" type="text" maxlength="255"></label>
+      <label>Phone (optional)<input class="checkout-input" formControlName="phone" type="tel" maxlength="255"></label>
+    </div>
+    <div class="order-summary">
+      <h2>Order summary</h2>
+      <div class="summary-row" *ngFor="let item of cart.cartItems">
+        <span>{{item.productName}} {{item.variationValue}} · {{item.orderVolume}} × {{item.price | currency:'EUR'}}</span>
+        <span>{{item.orderVolume * item.price | currency:'EUR'}}</span>
+      </div>
+      <p>Shipping is free.</p>
+      <p>Total <strong>{{cart.totalAmount | currency:'EUR'}}</strong></p>
+      <a routerLink="/general/cart">Review cart</a>
+      <button class="checkout-btn shop-primary" type="submit" [disabled]="submitting || checkoutForm.invalid">{{submitting ? 'Placing order…' : 'Place demo order'}}</button>
+    </div>
+  </form>
+</div>

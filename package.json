@@ -1,0 +1,7 @@
+{
+  "name": "yoursnacks-local",
+  "private": true,
+  "scripts": {
+    "start": "node start-storefront.cjs"
+  }
+}

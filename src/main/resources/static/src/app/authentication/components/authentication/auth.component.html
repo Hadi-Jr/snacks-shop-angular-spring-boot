@@ -1,0 +1,29 @@
+<div class="auth-container">
+  <div class="form-section">
+    <div class="form-header">
+      <h1>{{ isLoginMode ? 'Login' : 'Signup' }}</h1>
+    </div>
+    <div class="form-content">
+      <app-login *ngIf="isLoginMode"></app-login>
+      <app-signup *ngIf="!isLoginMode" (switchToLogin)="toggleMode()"></app-signup>
+    </div>
+  </div>
+
+  <mat-divider vertical></mat-divider>
+
+  <div class="toggle-section">
+    <div class="toggle-header">
+      <h1>{{ isLoginMode ? 'Signup' : 'Login' }}</h1>
+    </div>
+    <div class="toggle-content">
+      <p>Registering for this site allows you to access your order status and history. We will only ask you for information necessary to make the purchase process faster and easier.</p>
+      <button
+        mat-raised-button
+        color="primary"
+        class="switch-btn shop-primary"
+        (click)="toggleMode()">
+        {{ isLoginMode ? 'Signup' : 'Login' }}
+      </button>
+    </div>
+  </div>
+</div>

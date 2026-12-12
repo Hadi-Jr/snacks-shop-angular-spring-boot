@@ -1,0 +1,7 @@
+<nav aria-label="Shop navigation"><a routerLink="/general/products">All snacks</a>
+<div class="desktop" (mouseenter)="open=true" (mouseleave)="leave(box)" (focusout)="!box.contains($any($event.relatedTarget)) && close()" #box>
+<button [attr.aria-expanded]="open" (click)="open=true" (keydown.arrowdown)="open=true">Categories &#9662;</button>
+<div *ngIf="open" class="panels"><div *ngFor="let column of columns; let level=index;trackBy:columnIndex" class="column">
+<a *ngFor="let cat of column" [routerLink]="['/general/categories',cat.categoryId]" (mouseenter)="expand(cat,level)" (focus)="expand(cat,level)" (keydown.arrowright)="enterBranch($event,cat,level,box)" (click)="close()">{{cat.categoryName}} <span *ngIf="children(cat.categoryId).length">&rsaquo;</span></a>
+</div><button *ngIf="failed" (click)="load()">Retry categories</button></div></div>
+<select aria-label="Browse categories" #mobile (change)="router.navigate(['/general/categories',mobile.value]);mobile.selectedIndex=0"><option value="">Browse categories</option><option *ngFor="let row of options" [value]="row.id">{{row.label}}</option></select></nav>

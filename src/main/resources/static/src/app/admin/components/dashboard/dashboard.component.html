@@ -1,0 +1,23 @@
+<h1>Shop overview</h1>
+<p role="status" *ngIf="!data && !failed">Loading sales…</p>
+<p role="alert" *ngIf="failed">Sales figures are unavailable. <button (click)="load()">Retry</button></p>
+<section *ngIf="data">
+  <dl class="metrics">
+    <div class="revenue"><dt>Sales revenue</dt><dd>{{data.revenue | currency:'EUR'}}</dd></div>
+    <div><dt>Total orders</dt><dd>{{data.orders}}</dd></div>
+    <div><dt>Customers</dt><dd>{{data.customers}}</dd></div>
+    <div><dt>Products</dt><dd>{{data.products}}</dd></div>
+  </dl>
+  <div class="insights">
+    <article><h2>Monthly sales</h2><p>Last six months · excludes cancelled orders</p>
+      <div class="month" *ngFor="let row of data.months"><span>{{row.month}}</span><span class="track" aria-hidden="true"><i [style.width.%]="100 * row.revenue / maximum"></i></span><strong>{{row.revenue | currency:'EUR'}}</strong></div>
+    </article>
+    <article class="attention"><h2>Shop activity</h2>
+      <a routerLink="/admin/orders" [queryParams]="{status:'Pending'}">Pending orders <strong>{{data.pending}}</strong></a>
+      <a routerLink="/admin/products" [queryParams]="{stock:'low'}">Low stock (1–5) <strong>{{data.lowStock}}</strong></a>
+      <a routerLink="/admin/products" [queryParams]="{stock:'out'}">Out of stock <strong>{{data.soldOut}}</strong></a>
+    </article>
+    <article><h2>Bestselling snacks</h2><p *ngIf="!data.bestsellers.length">Your first sale will appear here.</p><div class="sale-row" *ngFor="let row of data.bestsellers"><span>{{row[0]}}</span><strong>{{row[1]}} sold</strong></div></article>
+    <article><h2>Recent orders</h2><a class="order-link" *ngFor="let number of data.recentOrders" routerLink="/admin/orders" [queryParams]="{q:number}">{{number}}</a><p *ngIf="!data.recentOrders.length">No orders yet.</p></article>
+  </div>
+</section>

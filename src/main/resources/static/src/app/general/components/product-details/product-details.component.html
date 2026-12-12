@@ -1,0 +1,90 @@
+<div class="container">
+  <div class="product-details">
+    <div class="images">
+      <div class="main-image">
+        <img *ngIf="mainImage; else productLabel" [src]="mainImage" [alt]="productDetails?.productName" (error)="mainImage=null"><ng-template #productLabel><strong>{{productDetails?.brand}}</strong></ng-template>
+      </div>
+      <div class="thumbnails">
+        <div *ngFor="let img of productDetails?.images || []" class="thumbnail">
+          <img [src]="img.image" (click)="updateMainImage(img.image)">
+        </div>
+      </div>
+    </div>
+    <div class="product-info">
+      <h1 class="title">{{productDetails?.productName}}</h1>
+      <p class="brand">by {{productDetails?.brand}}</p>
+      <div class="prices">
+        <div class="standard-price">
+          <p>{{(selectedVariation?.variationPrice ?? productDetails?.price) | currency:'EUR' }}</p>
+        </div>
+
+        <div *ngIf="!selectedVariation && productDetails?.promo" class="promo-price">
+          <p>{{productDetails?.promo | currency:'EUR' }}</p>
+        </div>
+        <p class="price-note">
+          Free shipping on demo orders
+        </p>
+      </div>
+      <div *ngFor="let p of productDetails?.shortDescription?.split('–'); let i = index">
+        <p>
+          <span *ngIf="i > 0">- </span>
+          {{p.trim()}}
+        </p>
+      </div>
+      <div class="variations" *ngIf="productDetails?.variations?.length">
+        <h3>Choose an option:</h3>
+        <select
+          [(ngModel)]="selectedVariation"
+          class="variation-select">
+
+          <option [ngValue]="null" disabled selected>
+            -- Select an option --
+          </option>
+
+          <option
+            *ngFor="let variation of productDetails?.variations"
+            [ngValue]="variation">
+            {{ variation.optionValue }} - {{ variation.variationPrice | currency:'EUR' }}
+          </option>
+        </select>
+      </div>
+
+      <div class="buttons">
+        <div class="quantity-selector">
+          <button class="shop-step" aria-label="decrease quantity" (click)="decreaseQuantity()" [disabled]="quantity <= 1">-</button>
+          <input
+          type="number" readonly
+          [(ngModel)]="quantity"
+          min="1"
+          [max]="productDetails?.quantity"
+          class="quantity-input" aria-label="Quantity">
+          <button class="shop-step" aria-label="increase quantity" (click)="increaseQuantity()" [disabled]="!productDetails || productDetails.status === 'NOT_AVAILABLE' || quantity >= productDetails.quantity">+</button>
+        </div>
+        <button
+          class="add-to-card-btn shop-primary"
+          mat-raised-button
+          (click)="addToCart()"
+          [disabled]="!productDetails || productDetails.status === 'NOT_AVAILABLE' || quantity < 1 || quantity % 1 !== 0 || quantity > productDetails.quantity">
+          Add to cart
+        </button>
+      </div>
+      <button type="button" class="wishlist-icon" (click)="addToFavorites()">
+        <svg class="heart-icon" viewBox="0 0 24 24">
+          <path d="M12 21s-6.2-4.3-9.3-8.4C-1.4 7.6 2 2 6.6 2c2.2 0 4 1.3 5.4 3.1C13.4 3.3 15.2 2 17.4 2 22 2 25.4 7.6 21.3 12.6 18.2 16.7 12 21 12 21z"/>
+        </svg>
+        Add to favorites
+      </button>
+      <mat-divider class="divider"></mat-divider>
+      <div class="additional-info">
+        <span class="sku"><strong>SKU:</strong> {{productDetails?.sku}}</span>
+        <span class="status"><strong>Status:</strong> {{productDetails?.status | lowercase}}</span>
+        <span class="quantity"><strong>Quantity:</strong> {{productDetails?.quantity}} in stock</span>
+      </div>
+    </div>
+  </div>
+</div>
+<mat-divider class="divider"></mat-divider>
+<div class="product-description">
+  <h2>DESCRIPTION</h2>
+  <p class="long-desc">{{productDetails?.longDescription}}</p>
+</div>
